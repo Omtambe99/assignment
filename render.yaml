@@ -1,0 +1,15 @@
+# Deploy only the document analyzer first; do not provision paid services.
+services:
+  - type: web
+    name: lawyerup-assgnmnt-doc-analyzer
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: ML/AI_DOC_ANALYSER
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /health
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: OMP_NUM_THREADS
+        value: "1"
