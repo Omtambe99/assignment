@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    match /users/{uid} {
+      allow read, write: if owner(uid);
+      match /documents/{id} { allow read, write: if owner(uid); }
+    }
+    match /chatbots/{uid} { allow read, write: if owner(uid); }
+    match /profiles/{uid} { allow read, write: if owner(uid); }
+    match /lawyers/{uid} {
+      allow read: if request.auth != null;
+      allow write: if owner(uid);
+    }
+    match /appointments/{id} {
+      allow create: if owner(request.resource.data.uid);
+      allow read, delete: if owner(resource.data.uid) || owner(resource.data.lawyerId);
+      allow update: if (owner(resource.data.uid) || owner(resource.data.lawyerId))
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.lawyerId == resource.data.lawyerId;
+    }
+  }
+}

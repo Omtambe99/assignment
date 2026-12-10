@@ -13,6 +13,9 @@ from flask_cors import CORS
 
 # Initialize Flask app
 app = Flask(__name__)
+app.config['MAX_CONTENT_LENGTH'] = 12 * 1024 * 1024
+from free_features import api as free_api
+app.register_blueprint(free_api)
 CORS(app)
 # CORS(app, origins=["http://localhost:5173"], supports_credentials=True)
 

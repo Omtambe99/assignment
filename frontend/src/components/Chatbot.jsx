@@ -123,7 +123,7 @@ const Chatbot = () => {
       const response = await axios.post(
         `${CHATBOT_URL}/chat/get`,
         { msg: inputForAPI, history: chatHistory(activeChat.messages) },
-        { headers: { "Content-Type": "application/json" }, timeout: 150000 }
+        { headers: { "Content-Type": "application/json", Authorization: `Bearer ${await firebaseAuth.currentUser.getIdToken()}` }, timeout: 150000 }
       );
       if (typeof response.data.response !== "string" || !response.data.response.trim()) {
         throw new Error("The assistant returned an empty response.");

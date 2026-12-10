@@ -16,5 +16,18 @@
       "**/.*",
       "**/node_modules/**"
     ]
+  },
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "LawyerUp Assignment",
+        "supportEmail": "gagan.rkvvm@gmail.com"
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
   }
 }

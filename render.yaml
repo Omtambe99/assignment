@@ -1,4 +1,4 @@
-# Deploy only the document analyzer first; do not provision paid services.
+# One free service hosts document analysis, chat and case monitoring.
 services:
   - type: web
     name: lawyerup-assgnmnt-doc-analyzer

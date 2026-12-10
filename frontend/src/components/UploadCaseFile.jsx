@@ -15,6 +15,8 @@ import {
   Newspaper,
 } from "lucide-react";
 
+const CASE_API = (import.meta.env.VITE_PROACTIVE_AGENT_URL || "https://lawyerup-assgnmnt-doc-analyzer.onrender.com").replace(/\/$/, "");
+
 // UploadCaseFile: uploads a PDF to the Flask backend /api/v1/upload-case-file
 // Three-step workflow UI: Upload → Search → Analyze
 export default function UploadCaseFile() {
@@ -127,12 +129,12 @@ export default function UploadCaseFile() {
       setProgress(0);
 
       const resp = await axios.post(
-        "https://proactive-agent-1030063559705.asia-south1.run.app/api/v1/upload-case-file",
+        `${CASE_API}/api/v1/upload-case-file`,
         form,
         {
           headers: {
             "Content-Type": "multipart/form-data",
-            Authorization: `Bearer ${idToken}`,
+            Authorization: `Bearer ${await firebaseAuth.currentUser.getIdToken()}`,
           },
           onUploadProgress: (evt) => {
             if (evt.total) {
@@ -167,9 +169,9 @@ export default function UploadCaseFile() {
     try {
       setSearching(true);
       const resp = await axios.post(
-        "https://proactive-agent-1030063559705.asia-south1.run.app/api/v1/search-articles",
+        `${CASE_API}/api/v1/search-articles`,
         { days_back: Number(daysBack), max_results: Number(maxResults) },
-        { headers: { Authorization: `Bearer ${idToken}` }, timeout: 120000 }
+        { headers: { Authorization: `Bearer ${await firebaseAuth.currentUser.getIdToken()}` }, timeout: 120000 }
       );
 
       setSearchResults(resp.data.articles || []);
@@ -212,9 +214,9 @@ export default function UploadCaseFile() {
     try {
       setAnalyzing(true);
       const resp = await axios.post(
-        "https://proactive-agent-1030063559705.asia-south1.run.app/api/v1/analyze-articles",
+        `${CASE_API}/api/v1/analyze-articles`,
         { articles: articlesPayload },
-        { headers: { Authorization: `Bearer ${idToken}` }, timeout: 300000 }
+        { headers: { Authorization: `Bearer ${await firebaseAuth.currentUser.getIdToken()}` }, timeout: 300000 }
       );
 
       setAnalysisResult(resp.data || null);
