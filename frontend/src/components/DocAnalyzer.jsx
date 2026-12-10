@@ -8,6 +8,8 @@ import { getAuth } from "firebase/auth";
 import Navbar from "./Navbar";
 import { FileText, MessageSquare, Upload, ChevronRight } from "lucide-react";
 
+const DOC_ANALYSER_URL = import.meta.env.VITE_DOC_ANALYSER_URL.replace(/\/$/, "");
+
 const DocAnalyzer = () => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [fileName, setFileName] = useState(localStorage.getItem("fileName") || "");
@@ -65,8 +67,8 @@ const DocAnalyzer = () => {
     setExplanation("");
     setShowQuestionSection(false);
     try {
-      await axios.post("https://ai-doc-analyzer-1030063559705.asia-south1.run.app/upload", formData);
-      const response = await axios.get(`https://ai-doc-analyzer-1030063559705.asia-south1.run.app/explain?language=${language}`);
+      await axios.post(`${DOC_ANALYSER_URL}/upload`, formData);
+      const response = await axios.get(`${DOC_ANALYSER_URL}/explain`, { params: { language } });
       setExplanation(response.data.explanation);
       localStorage.setItem("explanation", response.data.explanation);
       await saveToFirestore();
@@ -83,7 +85,7 @@ const DocAnalyzer = () => {
     setAnswer("⏳ Generating answer...");
     setError(null);
     try {
-      const response = await axios.post("https://ai-doc-analyzer-1030063559705.asia-south1.run.app/ask", { question });
+      const response = await axios.post(`${DOC_ANALYSER_URL}/ask`, { question });
       const ans = response.data.answer || "No response received.";
       setAnswer(ans);
       localStorage.setItem("answer", ans);
